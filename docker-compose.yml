@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: retailops-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: retailops
+      POSTGRES_PASSWORD: retailops_dev_password
+      POSTGRES_DB: retailops
+    ports:
+      - "5432:5432"
+    volumes:
+      - retailops_pgdata:/var/lib/postgresql/data
+
+volumes:
+  retailops_pgdata:
